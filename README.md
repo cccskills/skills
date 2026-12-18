@@ -26,6 +26,12 @@
 | --- | --- |
 | [charatone](skills/charatone/SKILL.md) | キャラクターの台詞の「声」を設計・点検する。語尾・一人称・呼び方・相づちを人物ごとに決め、「〜だ。」ばかりの台詞（AI が書いた台本に多い）を直す。話者ごとの語尾の偏りを数える点検スクリプト付き |
 
+### ものづくり
+
+| スキル | できること |
+| --- | --- |
+| [bambu-first-layer-fix](skills/bambu-first-layer-fix/SKILL.md) | 3Dプリントの1層目が凸凹・ザラザラになる、潰れるときに、ノズルが近すぎるのか遠すぎるのかを見分け、清掃から順に直す。必要なら Bambu Studio の 3MF の Z 補正を指定した幅だけ上げた版を別名で作り、補正がスライス後も残っているかを確かめる |
+
 ## 入れ方
 
 ```bash
@@ -38,6 +44,7 @@ npx skills add https://github.com/cccskills/skills --skill cccskills-find
 npx skills add https://github.com/cccskills/skills --skill jp-business-mail
 npx skills add https://github.com/cccskills/skills --skill jp-hook-review
 npx skills add https://github.com/cccskills/skills --skill charatone
+npx skills add https://github.com/cccskills/skills --skill bambu-first-layer-fix
 ```
 
 手で入れるなら、`skills/<name>/` のフォルダを `~/.claude/skills/`（Claude Code）にコピーします。
@@ -50,6 +57,7 @@ npx skills add https://github.com/cccskills/skills --skill charatone
 - `pc-security-checkup` の点検スクリプトは、標準ライブラリだけで動き、OS 標準のコマンドを読み取りの用途で呼ぶだけです（削除・設定の変更・プロセスの停止・送信をしません）。ウイルス対策ソフトの代わりにはなりません。
 - `charatone` の点検スクリプトは、標準ライブラリだけで動き、台本ファイルを読むだけです。
 - `cccskills-find` は、検索キーワードとスキルの slug だけを `cccskills.com` の公開 API に送ります。スキルを入れるコマンドは、ユーザーが了承してから実行します。
+- `bambu-first-layer-fix` のスクリプトは、標準ライブラリだけで動き、通信をしません。元の 3MF は上書きせず、別名のファイルを作ります。上げ幅は 0.2mm までに制限し、Z を下げる操作はできません。
 
 ## リンク
 
