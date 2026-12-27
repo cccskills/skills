@@ -31,6 +31,7 @@
 | スキル | できること |
 | --- | --- |
 | [bambu-first-layer-fix](skills/bambu-first-layer-fix/SKILL.md) | 3Dプリントの1層目が凸凹・ザラザラになる、潰れるとき、Bambu Lab のプリンターで Z の高さがずれたように見えるときに、ノズルが近すぎるのか遠すぎるのかを見分け、清掃から順に直す。必要なら Bambu Studio の 3MF の Z 補正を指定した幅だけ上げた版を別名で作る。それでも直らなければ1層目の流量比も下げる。変更がスライス後も残っているかを確かめる |
+| [nfc-plate](skills/nfc-plate/SKILL.md) | 絵1枚から、NFCシールを中に埋め込める多色の3Dプリント用プレート（タグ・カード・キーホルダー）の 3MF を作る。絵を白・黒・もう1色に分けて表の面に盛り上げ、タップマークの真下に NFC 用の空間を作り、その高さで印刷を一時停止させる。Bambu Lab A1 / A1 mini の純正設定を入れ、確認図と、ファイル名つきの一覧画像も出す |
 
 ## 入れ方
 
@@ -45,6 +46,7 @@ npx skills add https://github.com/cccskills/skills --skill jp-business-mail
 npx skills add https://github.com/cccskills/skills --skill jp-hook-review
 npx skills add https://github.com/cccskills/skills --skill charatone
 npx skills add https://github.com/cccskills/skills --skill bambu-first-layer-fix
+npx skills add https://github.com/cccskills/skills --skill nfc-plate
 ```
 
 手で入れるなら、`skills/<name>/` のフォルダを `~/.claude/skills/`（Claude Code）にコピーします。
@@ -58,6 +60,7 @@ npx skills add https://github.com/cccskills/skills --skill bambu-first-layer-fix
 - `charatone` の点検スクリプトは、標準ライブラリだけで動き、台本ファイルを読むだけです。
 - `cccskills-find` は、検索キーワードとスキルの slug だけを `cccskills.com` の公開 API に送ります。スキルを入れるコマンドは、ユーザーが了承してから実行します。
 - `bambu-first-layer-fix` のスクリプトは、標準ライブラリだけで動き、通信をしません。元の 3MF は上書きせず、別名のファイルを作ります。上げ幅は 0.2mm まで、1層目の流量比は 0.85 以上 1 未満に制限し、Z を下げる操作はできません。
+- `nfc-plate` のスクリプトは通信をしません。元の絵は書き換えず、出力先がすでにあれば止まります。`numpy`・`opencv-python-headless`・`shapely`・`trimesh`・`mapbox-earcut`・`pillow` が要ります。機種の設定は、手元の Bambu Studio に付属する純正プロファイルを読んで 3MF に入れます（Bambu Studio の起動や書き換えはしません）。
 
 ## リンク
 
