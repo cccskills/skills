@@ -5,7 +5,7 @@
 
 断面（既定）
   z 0.0–1.0  本体
-  z 1.0–1.2  NFC用の空間（直径 28mm、高さ 0.2mm）   ← ここで一時停止してシールを入れる
+  z 1.0–1.2  NFC用の空間（直径 28mm、高さ 0.2mm）   ← この層を刷り終えた所で一時停止。シールを入れる
   z 1.2–2.0  ふた（ここまでが地。厚さ 2.0mm）
   z 2.0–2.6  絵の部分だけ 0.6mm 盛り上がる（白・黒・色の3色まで）
 
@@ -139,6 +139,8 @@ def write_3mf(parts, path, title, center, pause_z):
 
 
 def pause_xml(z):
+    """Bambu Studio の一時停止は「その層を刷る前」に入る。空間の層を刷り終えてから止めるため、空間の上面より1層（0.2mm）上を指定する。"""
+    z = z + 0.2
     return ('<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
             f'<layer top_z="{z:g}" type="1" extruder="1" color="" extra="" gcode="M400 U1"/>\n<mode value="MultiAsSingle"/>\n</plate>\n</custom_gcodes_per_layer>')
 
@@ -325,7 +327,7 @@ def main():
     print(f"板: {PW:.1f} x {PH:.1f} mm、地 {z3:g}mm、いちばん高い所 {z3 + max(hts.values()):g}mm")
     print(f"フィラメント: " + ", ".join(f"{e}={NAMES[k]}({hexes[k]})" for k, e in sorted(ext.items(), key=lambda kv: kv[1])))
     print(f"絵の面積 mm2: 白 {P[W_].area:.0f} / 黒 {P[K_].area:.0f} / 色 {P[C_].area:.0f}")
-    print(f"NFC の空間: 直径 {a.pocket:g}mm、高さ {z1:g}〜{z2:g}mm、一時停止 z={z2:g}mm、縁までの壁 {plate.exterior.distance(cavity):.2f}mm"
+    print(f"NFC の空間: 直径 {a.pocket:g}mm、高さ {z1:g}〜{z2:g}mm、{z2:g}mm まで刷った所で一時停止、縁までの壁 {plate.exterior.distance(cavity):.2f}mm"
           + (f"、希望の位置から {want.distance(ctr):.1f}mm 内へ寄せた" if want.distance(ctr) > 0.05 else ""))
     print(f"体積の検算: {vol:.1f} / {exp:.1f} mm3" + ("" if abs(vol - exp) < max(5.0, exp * 0.002) else "  ← ずれている。形が壊れていないか確認図を見る"))
     print(note)
